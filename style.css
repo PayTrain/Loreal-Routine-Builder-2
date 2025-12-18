@@ -1,0 +1,1092 @@
+/* —— basic reset —— */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* —— brand theme —— */
+:root {
+  --brand-red: #ff003b;
+  --brand-gold: #e3a535;
+  --brand-grad: linear-gradient(90deg, var(--brand-red), var(--brand-gold));
+}
+
+/* —— body + fonts —— */
+body {
+  font-family: "Montserrat", Arial, Helvetica, sans-serif;
+  color: #333;
+  display: flex;
+  justify-content: center;
+}
+
+.page-wrapper {
+  width: 90%;
+  max-width: 900px;
+}
+
+/* header */
+.site-header {
+  text-align: center;
+  padding-top: 50px;
+  padding-bottom: 10px;
+}
+
+.logo {
+  width: 250px;
+  margin-bottom: 15px;
+}
+
+.site-title {
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+/* gradient accent bar under main title */
+.site-title::after {
+  content: "";
+  display: block;
+  width: 140px;
+  height: 6px;
+  margin: 12px auto 0;
+  background: var(--brand-grad);
+  border-radius: 999px;
+}
+
+/* search and category filter section */
+.search-section {
+  margin: 30px 0;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+/* search bar */
+#searchBar {
+  flex: 1 1 300px;
+  padding: 16px;
+  font-size: 18px;
+  border: 2px solid #000;
+  border-radius: 8px;
+  background-color: #ffffff;
+  font-weight: 400;
+  transition: border-color 0.25s;
+}
+
+#searchBar:focus {
+  outline: none;
+  border: 2px solid transparent;
+  background: linear-gradient(#ffffff, #ffffff) padding-box,
+    var(--brand-grad) border-box;
+}
+
+#searchBar::placeholder {
+  color: #999;
+  font-weight: 400;
+}
+
+/* category select wrapper for dropdown icon positioning */
+#categoryFilter {
+  flex: 0 1 280px;
+  padding: 16px;
+  padding-right: 48px; /* make room for custom icon (16px padding + 18px icon + 14px gap) */
+  font-size: 18px;
+  border: 2px solid #000;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: #ffffff;
+  font-weight: 500;
+  appearance: none; /* remove default browser dropdown arrow */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+#categoryFilter:focus {
+  outline: none;
+  border: 2px solid transparent;
+  background: linear-gradient(#ffffff, #ffffff) padding-box,
+    var(--brand-grad) border-box;
+}
+
+/* Custom dropdown icon positioned after the select element */
+.search-section::after {
+  content: "\f078"; /* Font Awesome chevron-down */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  right: 16px; /* match horizontal padding */
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #000;
+  pointer-events: none; /* allow clicks to pass through to select */
+}
+
+/* Responsive: stack on smaller screens (Bootstrap md: <768px) */
+@media (max-width: 767.98px) {
+  .search-section {
+    flex-direction: column;
+  }
+
+  #searchBar,
+  #categoryFilter {
+    flex: 1 1 100%;
+  }
+
+  /* Adjust icon position when stacked */
+  .search-section::after {
+    top: calc(
+      50% + 36px
+    ); /* Position relative to second item when stacked (input height + gap) */
+  }
+}
+
+/* chat section */
+.chatbox {
+  margin: 40px 0;
+  border: 2px solid #000;
+  border-radius: 8px;
+  padding: 26px;
+}
+
+.chatbox h2 {
+  font-size: 20px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+/* gradient accent bar under chat subtitle */
+.chatbox h2::after {
+  content: "";
+  display: block;
+  width: 100px;
+  height: 4px;
+  margin-top: 10px;
+  background: var(--brand-grad);
+  border-radius: 999px;
+}
+
+.chat-window {
+  padding: 20px;
+  font-size: 18px;
+  line-height: 1.5;
+  height: 250px;
+  overflow-y: auto;
+  background: #fafafa;
+  margin-bottom: 20px;
+}
+
+/* placeholder message */
+.placeholder-message {
+  width: 100%;
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  font-size: 18px;
+}
+
+/* input row */
+.chat-form {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.chat-form input {
+  flex: 1;
+  padding: 12px;
+  font-size: 18px;
+  border: none; /* draw underline with gradient background */
+  background-color: transparent;
+  background-image: linear-gradient(90deg, var(--brand-red), var(--brand-gold));
+  background-size: 100% 2px;
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  padding-bottom: 10px;
+  transition: background-size 0.2s ease;
+}
+
+.chat-form input:focus {
+  outline: none;
+  background-size: 100% 3px; /* slightly thicker on focus */
+}
+
+.chat-form button {
+  font-size: 18px;
+  background: var(--brand-grad);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: filter 0.25s ease, transform 0.05s ease;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.65); /* zero-offset, subtle blur for readability */
+}
+
+.chat-form button:hover {
+  filter: brightness(1.05);
+}
+
+.chat-form button:active {
+  transform: translateY(1px);
+}
+
+.chat-form button:focus {
+  outline: 2px solid var(--brand-red);
+  outline-offset: 2px;
+}
+
+/* visually hidden */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* footer */
+.site-footer {
+  margin: 60px 0 40px;
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+}
+
+.site-footer nav {
+  margin-top: 12px;
+}
+
+.site-footer a {
+  margin: 0 8px;
+  color: #000;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: #666666;
+}
+
+/* products grid */
+.products-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 30px 0;
+}
+
+.product-card {
+  /* Keep 3 columns until <768px; subtract 1px to avoid fractional rounding overflow */
+  flex: 0 0 calc((100% - 40px) / 3 - 1px);
+  border: 1px solid #ccc;
+  padding: 35px 15px;
+  border-radius: 4px;
+  display: flex;
+  gap: 15px;
+  min-height: 160px;
+  position: relative; /* Needed for checkmark overlay */
+  min-width: 0; /* allow content to shrink without forcing wrap */
+  cursor: pointer; /* make the whole card feel interactive */
+  transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s,
+    background-color 0.25s; /* smooth hover parity with selected cards */
+}
+
+.product-card:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transform: translateY(-3px);
+  border-color: #000;
+}
+
+.product-card.selected {
+  border: 2.5px solid #e3a535;
+  box-shadow: 0 0 0 3px #fdf5e6;
+  background: #fffbf3;
+  box-sizing: border-box;
+  /* Use outline for border outside padding */
+  outline: 1.5px solid #e3a535;
+}
+
+/* Preserve selection styling on hover while adding the same lift/shadow */
+.product-card.selected:hover {
+  border-color: #e3a535;
+  box-shadow: 0 0 0 3px #fdf5e6, 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.product-card .selected-check {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #e3a535;
+  color: #fff;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  box-shadow: 0 2px 8px rgba(227, 165, 53, 0.3);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.product-card img {
+  width: 110px;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: width 0.25s ease, height 0.25s ease;
+}
+
+.product-card .product-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 110px;
+}
+
+.product-card h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.product-card p {
+  font-size: 14px;
+  color: #666;
+}
+
+/* info button within product card */
+.product-card .info-btn {
+  align-self: flex-start;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border: 1px solid #666; /* match brand text color */
+  background: #fff;
+  color: #666; /* match brand text color */
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.product-card .info-btn:hover {
+  /* Gradient fill and simulated gradient border via layered backgrounds */
+  border-color: transparent;
+  background: var(--brand-grad) padding-box, var(--brand-grad) border-box;
+  color: #fff;
+}
+
+.product-card .info-btn:focus {
+  outline: 1.2px solid #000;
+  outline-offset: 2px;
+}
+
+/* info button styling when product is selected */
+.product-card.selected .info-btn {
+  border-color: #e3a535;
+  color: #715013;
+}
+
+.product-card.selected .info-btn:hover {
+  border-color: transparent;
+  background: var(--brand-grad) padding-box, var(--brand-grad) border-box;
+  color: #fff;
+}
+
+/* selected products */
+.selected-products {
+  margin: 40px 0;
+  padding: 20px;
+  border: 2px solid #000;
+  border-radius: 8px;
+}
+
+.selected-products h2 {
+  font-size: 20px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+/* Title row with right-aligned Clear All button */
+.selected-title-row {
+  display: flex;
+  align-items: center; /* vertically center button with first line of h2 */
+  gap: 14px; /* space between title and button */
+  margin-bottom: 20px;
+}
+
+.selected-title-row h2 {
+  flex: 1;
+  margin: 0; /* remove bottom margin since row handles spacing */
+  font-size: 20px;
+  position: relative;
+}
+
+/* gradient accent bar under selected products subtitle */
+.selected-title-row h2::after {
+  content: "";
+  display: block;
+  width: 110px;
+  height: 4px;
+  margin-top: 10px;
+  background: var(--brand-grad);
+  border-radius: 999px;
+}
+
+#selectedProductsList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* Center cards when fewer than max per row */
+  gap: 16px; /* Fixed gap for all screen sizes */
+}
+
+/* cohesive selected product cards */
+.selected-card {
+  position: relative;
+  /* Calculate card width: (container width - total gaps) / number of cards per row */
+  /* For 4 cards: (100% - 3*16px) / 4 = calc((100% - 48px) / 4) */
+  flex: 0 0 calc((100% - 48px) / 4); /* 4 per row on wide screens, 3 gaps of 16px */
+  min-width: 150px;
+  max-width: 200px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 14px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; /* vertically center content */
+  gap: 8px;
+  text-align: center;
+  transition: box-shadow 0.25s, border-color 0.25s;
+  /* cursor: pointer; removed to eliminate hover effect */
+}
+
+.selected-card img {
+  width: 100%;
+  max-width: 110px;
+  height: 110px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.08));
+  pointer-events: none; /* allow click anywhere for removal if desired later */
+}
+
+.selected-card .card-title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #222;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  /* add non-prefixed fallback for future support */
+  line-clamp: 3;
+}
+
+.selected-card .remove-selected {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #000; /* base black */
+  color: #fff;
+  border: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.25s, transform 0.25s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.selected-card .remove-selected:hover {
+  background: var(--brand-red);
+  /* removed scale transform to eliminate hover enlargement */
+}
+
+.selected-card .remove-selected:focus {
+  outline: 2px solid var(--brand-red);
+  outline-offset: 2px;
+}
+
+/* responsive adjustments - maintain same gap across all breakpoints (Bootstrap lg: <992px) */
+@media (max-width: 991.98px) {
+  .selected-card {
+    /* 3 per row: (100% - 2*16px) / 3 = calc((100% - 32px) / 3) */
+    flex: 0 0 calc((100% - 32px) / 3);
+  }
+}
+@media (max-width: 767.98px) {
+  .selected-card {
+    /* 2 per row: (100% - 1*16px) / 2 = calc((100% - 16px) / 2) */
+    flex: 0 0 calc((100% - 16px) / 2);
+  }
+}
+@media (max-width: 575.98px) {
+  .selected-card {
+    /* 1 per row: takes full width, no gap calculation needed */
+    flex: 0 0 100%;
+  }
+}
+
+/* Product card responsive widths (align to Bootstrap breakpoints) */
+@media (max-width: 767.98px) {
+  /* md */
+  .product-card {
+    /* Still 2 columns at md-down for readability */
+    flex: 0 0 calc((100% - 20px) / 2);
+  }
+}
+@media (max-width: 575.98px) {
+  /* sm */
+  .product-card {
+    /* Single column */
+    flex: 0 0 100%;
+  }
+}
+
+/* Set product-card image to 90px between sm and md breakpoints */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .product-card img {
+    width: 90px;
+  }
+}
+
+/* Slightly reduce card padding & image size between lg and md to prevent premature wrapping */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .product-card {
+    padding: 28px 12px; /* narrower horizontal padding to reduce intrinsic width */
+  }
+  .product-card img {
+    width: 73px; /* modest reduction; pairs with 3-col calc to avoid early wrap */
+  }
+  .product-card h3 {
+    font-size: 15px; /* minor reduction keeps text from widening card */
+  }
+}
+
+.generate-btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 16px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--brand-grad);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: filter 0.25s ease, transform 0.05s ease;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.65); /* zero-offset, subtle blur for readability */
+}
+
+.generate-btn:hover {
+  filter: brightness(1.05);
+}
+
+.generate-btn:active {
+  transform: translateY(1px);
+}
+
+.generate-btn:focus {
+  outline: 2px solid var(--brand-red);
+  outline-offset: 2px;
+}
+
+.generate-btn i {
+  margin-right: 8px;
+}
+
+.clear-all-btn {
+  margin: 0; /* inline with title */
+  width: auto; /* tight to text */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px; /* tighter gap between icon and text */
+  padding: 6px 12px; /* tighter padding around text */
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid #000; /* black base */
+  background: transparent; /* ghost style */
+  color: #000; /* black text base */
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease,
+    transform 0.1s ease;
+}
+
+.clear-all-btn:hover {
+  background: var(--brand-red); /* red fill on hover */
+  color: #fff; /* white text */
+  border-color: var(--brand-red);
+}
+
+.clear-all-btn:active {
+  transform: translateY(1px);
+}
+
+.clear-all-btn:focus {
+  outline: 2px solid var(--brand-red);
+  outline-offset: 2px;
+}
+
+.chat-message {
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-message .message-meta {
+  margin-bottom: 6px;
+  color: #666666;
+  font-size: 14px;
+  width: 100%; /* allow text-align to position to bubble side */
+}
+
+/* Explicit meta alignment per side (LTR default) */
+.chat-message.user .message-meta {
+  align-self: flex-end;
+  text-align: right;
+}
+.chat-message.assistant .message-meta {
+  align-self: flex-start;
+  text-align: left;
+}
+
+.chat-message.user {
+  align-items: flex-end;
+}
+
+.chat-message.assistant {
+  align-items: flex-start;
+}
+
+.chat-message .message-body {
+  margin: 0;
+  max-width: 75%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  word-wrap: break-word;
+  font-size: 16px;
+  line-height: 1.5;
+  background: #fff; /* default background */
+  color: #000;
+  white-space: pre-line; /* respect \n inserted by formatter for paragraphs */
+}
+
+.chat-message.user .message-body {
+  background: #000;
+  color: #fff;
+  border-radius: 12px 12px 4px 12px; /* tail effect on bottom-right */
+  margin-left: auto; /* push bubble to the right in LTR */
+}
+
+.chat-message.assistant .message-body {
+  background: #ffffff;
+  border: 1px solid #e6e6e6;
+  color: #000000;
+  border-radius: 12px 12px 12px 4px; /* tail effect on bottom-left */
+  margin-right: auto; /* push bubble to the left in LTR */
+}
+
+/* Markdown lists & headings inside bubbles */
+.message-body ul {
+  margin: 0.5rem 0;
+  padding-left: 1.4rem;
+  padding-inline-start: 1.4rem; /* logical for RTL */
+  list-style-type: disc;
+}
+.message-body ol {
+  margin: 0.5rem 0;
+  padding-left: 1.6rem; /* slightly more for numbers */
+  padding-inline-start: 1.6rem; /* logical for RTL */
+  list-style-type: decimal;
+}
+.message-body li {
+  margin-bottom: 0.25rem;
+  line-height: 1.4;
+}
+.message-body ul ul,
+.message-body ul ol,
+.message-body ol ul,
+.message-body ol ol {
+  margin: 0.35rem 0;
+  padding-left: 1.2rem; /* nested indentation */
+}
+.message-body h1,
+.message-body h2,
+.message-body h3,
+.message-body h4,
+.message-body h5,
+.message-body h6 {
+  margin: 0.75rem 0 0.5rem 0;
+  font-weight: 600;
+}
+.message-body h1 {
+  font-size: 1.3rem;
+}
+.message-body h2 {
+  font-size: 1.2rem;
+}
+.message-body h3 {
+  font-size: 1.1rem;
+}
+.message-body h4 {
+  font-size: 1rem;
+}
+.message-body h5 {
+  font-size: 0.95rem;
+}
+.message-body h6 {
+  font-size: 0.9rem;
+}
+
+/* Mobile chat bubbles - full width on small screens (Bootstrap sm: <576px) */
+@media (max-width: 575.98px) {
+  .chat-message .message-body {
+    max-width: 100%;
+  }
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fff;
+  color: #000;
+  width: 100%;
+  max-width: 680px;
+  border-radius: 10px;
+  padding: 22px 22px 24px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.modal-content p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.modal-image {
+  width: 210px;
+  height: 210px;
+  object-fit: contain;
+  display: block;
+  margin: 14px auto 20px;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.17));
+  transition: transform 0.25s ease;
+}
+
+.modal-image:hover {
+  transform: scale(1.03);
+}
+
+.modal-brand {
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 14px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: #000; /* base black */
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  background: var(--brand-red); /* hover red */
+}
+
+.modal-close:focus {
+  outline: 2px solid var(--brand-red);
+  outline-offset: 2px;
+}
+
+/* Add button inside modal */
+.modal-add-btn {
+  margin: 0; /* inline with title */
+  width: auto; /* tight to text */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px; /* tighter gap between icon and text */
+  padding: 6px 12px; /* tighter padding around text */
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.1s ease;
+}
+
+/* Title row with right-aligned button */
+.modal-title-row {
+  display: flex;
+  align-items: center; /* vertically center button with first line of title */
+  gap: 14px; /* space between title and button */
+  margin-bottom: 12px;
+}
+
+.modal-title-row h3 {
+  flex: 1;
+  margin: 0; /* remove bottom margin since row handles spacing */
+  font-size: 20px;
+}
+
+.modal-add-btn:hover {
+  background: var(--brand-grad);
+  color: #fff;
+  border: none; /* preserve no border */
+}
+
+.modal-add-btn:active {
+  transform: translateY(1px);
+}
+
+.modal-add-btn:focus {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+/* Disabled state for Add button in modal */
+.modal-add-btn:disabled {
+  background: #e0e0e0; /* gray out background */
+  color: #9e9e9e; /* gray out text/icon */
+  cursor: not-allowed; /* indicate disabled */
+}
+
+/* Suppress hover/active effects when disabled while keeping size consistent */
+.modal-add-btn:disabled:hover,
+.modal-add-btn:disabled:active {
+  background: #e0e0e0;
+  transform: none;
+}
+
+body.rtl {
+  direction: rtl;
+}
+
+/* Search section: move custom chevron to the left and swap padding side */
+body.rtl .search-section::after {
+  left: 16px;
+  right: auto;
+}
+body.rtl #categoryFilter {
+  padding-left: 48px;
+  padding-right: 16px; /* reset to default */
+}
+
+/* Product cards: mirror checkmark position */
+body.rtl .product-card .selected-check {
+  left: 10px;
+  right: auto;
+}
+
+/* Selected cards: mirror remove button */
+body.rtl .selected-card .remove-selected {
+  left: 10px;
+  right: auto;
+}
+
+/* Chat window flows RTL, with right-aligned text by default */
+body.rtl .chat-window {
+  direction: rtl;
+}
+body.rtl .message-body {
+  text-align: right;
+}
+/* Mirror list indentation inside messages */
+body.rtl .message-body ul,
+body.rtl .message-body ol {
+  direction: rtl; /* ensure markers render in RTL flow */
+  padding-inline-start: 1.4rem;
+  padding-inline-end: 0;
+  margin-inline-start: 0;
+  margin-inline-end: 0;
+  list-style-position: inside; /* keep bullets/numbers close to text for RTL */
+}
+body.rtl .message-body ol {
+  padding-inline-start: 1.6rem; /* numeric list indentation */
+  padding-inline-end: 0;
+}
+body.rtl .message-body ul ul,
+body.rtl .message-body ul ol,
+body.rtl .message-body ol ul,
+body.rtl .message-body ol ol {
+  padding-inline-start: 1.2rem;
+  padding-inline-end: 0;
+}
+
+/* Chat bubble alignment: mirror user/assistant sides */
+body.rtl .chat-message.user {
+  align-items: flex-start;
+}
+body.rtl .chat-message.assistant {
+  align-items: flex-end;
+}
+/* Mirror meta alignment in RTL */
+body.rtl .chat-message.user .message-meta {
+  align-self: flex-start;
+  text-align: left;
+}
+body.rtl .chat-message.assistant .message-meta {
+  align-self: flex-end;
+  text-align: right;
+}
+/* Mirror bubble "tail" corners */
+body.rtl .chat-message.user .message-body {
+  border-radius: 12px 12px 12px 4px; /* tail on bottom-left in RTL */
+  margin-right: auto; /* push bubble to left side in RTL */
+  margin-left: 0;
+}
+body.rtl .chat-message.assistant .message-body {
+  border-radius: 12px 12px 4px 12px; /* tail on bottom-right in RTL */
+  margin-left: auto; /* push bubble to right side in RTL */
+  margin-right: 0;
+}
+
+/* Chat input underline: start from the right in RTL */
+body.rtl .chat-form input {
+  background-position: right bottom;
+}
+
+/* Generate button icon spacing: swap margin side */
+body.rtl .generate-btn i {
+  margin-right: 0;
+  margin-left: 8px;
+}
+
+/* Modal close button on the left in RTL */
+body.rtl .modal-close {
+  left: 10px;
+  right: auto;
+}
+
+/* —— Custom dropdown panel for categoryFilter (modern, on-brand) —— */
+/* Note: we do NOT change the select box itself; this styles only the collapsed list panel */
+.custom-select-dropdown {
+  position: fixed; /* positioned to the viewport using getBoundingClientRect */
+  top: 0;
+  left: 0;
+  width: 280px; /* JS will override to match select width */
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  overflow: hidden; /* clip gradient bar and rounded corners; panel grows to fit content */
+  z-index: 400; /* below modal(1000) but above other content */
+  animation: dropdownFade 120ms ease-out;
+}
+
+.custom-select-dropdown::before {
+  content: "";
+  display: block;
+  height: 4px;
+  background: var(--brand-grad);
+}
+
+.custom-select-dropdown .dropdown-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  font-size: 16px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.custom-select-dropdown .dropdown-option:hover {
+  background: #fffbf3; /* subtle warm hover */
+}
+
+.custom-select-dropdown .dropdown-option.hover {
+  background: #fffbf3; /* keyboard navigation hover parity */
+}
+
+.custom-select-dropdown .dropdown-option[aria-selected="true"] {
+  background: #fdf5e6; /* selected background */
+  color: #715013; /* complementary gold-ish text */
+}
+
+.custom-select-dropdown .dropdown-option .checkmark {
+  margin-left: auto; /* push to the end of the row */
+  color: #e3a535;
+}
+
+.custom-select-dropdown .dropdown-empty {
+  padding: 14px;
+  color: #666;
+  font-size: 14px;
+}
+
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* RTL tweaks for dropdown layout */
+body.rtl .custom-select-dropdown .dropdown-option .checkmark {
+  margin-left: 0;
+  margin-right: auto;
+}
